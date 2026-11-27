@@ -27,6 +27,7 @@ export function CalculatorPageLayout({
   assumptionsHeading,
   failureModesOverrides,
   children,
+  afterCalculator,
 }: {
   title: string;
   description: string;
@@ -37,6 +38,7 @@ export function CalculatorPageLayout({
   /** Page-specific FailureModes copy; omitted = default block (thin pages). */
   failureModesOverrides?: FailureModeOverrides;
   children?: ReactNode;
+  afterCalculator?: ReactNode;
 }) {
   const calculatorId = tools[0] === "savings" ? "savings-rate" : tools[0];
 
@@ -118,6 +120,7 @@ export function CalculatorPageLayout({
             assumptionsHeading={assumptionsHeading}
           />
         </PlannerShell>
+        {afterCalculator}
         <FailureModes overrides={failureModesOverrides} />
       </div>
 

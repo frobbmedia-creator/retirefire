@@ -22,6 +22,23 @@ export default function CoastFirePage() {
       sharePath={seo.path}
       tools={["coast", "fire"]}
       seo={seo}
+      afterCalculator={
+        <section className="mt-10">
+          <p className="mb-3 text-center text-sm text-zinc-400">
+            Watch: The Number You Already Hit — The Withdrawal Years, Episode 1.
+          </p>
+          <div className="mx-auto aspect-[9/16] w-full max-w-[360px] overflow-hidden rounded-2xl">
+            <iframe
+              className="h-full w-full"
+              src="https://www.youtube-nocookie.com/embed/jSYU2uGq-0o"
+              title="The Number You Already Hit — The Withdrawal Years, Episode 1"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </section>
+      }
       assumptionsHeading="Which assumptions does this calculator use?"
       failureModesOverrides={{
         sequence: {
