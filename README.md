@@ -1,5 +1,9 @@
 # RetireFire
 
+[![Live](https://img.shields.io/badge/live-retirefire.net-10b981)](https://retirefire.net)
+[![Last commit](https://img.shields.io/github/last-commit/frobbmedia-creator/retirefire)](https://github.com/frobbmedia-creator/retirefire/commits/main)
+![Stack](https://img.shields.io/badge/stack-Next.js%2016%20%C2%B7%20TypeScript%20%C2%B7%20Tailwind%20v4-blue)
+
 Evidence-based FIRE (Financial Independence, Retire Early) calculators — clean, transparent, and free.
 
 **Site:** [retirefire.net](https://retirefire.net)
@@ -106,3 +110,7 @@ git push origin main
 ## License
 
 Private / TBD — add a license before open-sourcing.
+
+---
+
+Built and maintained by [Frobb Media](https://frobbmedia.com).
