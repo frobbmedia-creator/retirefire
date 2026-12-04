@@ -204,15 +204,14 @@ const TOOLS = {
         "Current withdrawal rate = This year's spending ÷ Current portfolio\nIf WR < lower guardrail → raise spending ~10%\nIf WR > upper guardrail → cut spending ~10%\nOtherwise → inflation adjustment only",
       exampleTitle: "Worked example: $1.2M portfolio, $48,000 starting spend",
       exampleBody: [
-        "Start with $1,200,000 and $48,000 a year — a 4% withdrawal rate. Set guardrails at 3.2% (raise) and 4.8% (cut). If the portfolio grows to $1.5M, the withdrawal rate falls to 3.2% and the rules say raise spending 10% to $52,800.",
-        "If instead the portfolio falls to $1.0M, the withdrawal rate climbs to 4.8% and the rules say cut 10% to $43,200. The cut is unpleasant but small — and it happens early, when it does the most good.",
+        "Start with $1,200,000 and $48,000 a year — a 4% withdrawal rate. Set guardrails at 3.2% (raise) and 4.8% (cut). If the portfolio grows to $1.6M, the withdrawal rate falls to 3.0% and the rules say raise spending 10% to $52,800.",
+        "If instead the portfolio falls to $900,000, the withdrawal rate climbs to 5.3% and the rules say cut 10% to $43,200. The cut is unpleasant but small — and it happens early, when it does the most good.",
       ],
       table: {
         headers: ["Portfolio value", "Withdrawal rate", "Guardrail action"],
         rows: [
-          ["$1,500,000", "3.2%", "Raise spending 10% → $52,800"],
+          ["$1,600,000", "3.0%", "Raise spending 10% → $52,800"],
           ["$1,200,000", "4.0%", "Hold — inflation adjustment only"],
-          ["$1,000,000", "4.8%", "Cut spending 10% → $43,200"],
           ["$900,000", "5.3%", "Cut spending 10% → $43,200"],
         ],
         caption: "Illustrative: $48,000 starting spend, guardrails at 3.2% / 4.8%.",
