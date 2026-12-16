@@ -17,9 +17,9 @@ export const metadata: Metadata = pageMeta("/pro", {
 });
 
 const proFeatures = [
-  "Saved plans and scenario history",
-  "Deeper scenario and market-risk analysis",
-  "Detailed planning reports",
+  "Detailed retirement readiness report from your own numbers",
+  "Savings and spending adjustments to reach your chosen age",
+  "Recalculate any time and print or save as PDF",
 ];
 
 type Props = {
