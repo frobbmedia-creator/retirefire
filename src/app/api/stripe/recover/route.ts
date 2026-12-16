@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requestUser } from "@/lib/auth";
 import { getStripe } from "@/lib/stripe/client";
 import { STRIPE_PLANS, type PlanId } from "@/lib/stripe/config";
-import { upsertCheckoutEntitlement } from "@/lib/entitlements";
+import { fulfillCheckoutForUser } from "@/lib/stripe/fulfillment";
 
 export async function POST(request: NextRequest) {
   const user = await requestUser(request).catch(() => null);
@@ -16,20 +16,19 @@ export async function POST(request: NextRequest) {
       for (const session of sessions.data) {
         const plan = session.metadata?.plan as PlanId | undefined;
         if (!plan || !(plan in STRIPE_PLANS) || session.metadata?.product !== "retirefire_pro" || !["paid", "no_payment_required"].includes(session.payment_status)) continue;
-        let status = plan === "report" ? "lifetime" : "active";
-        const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
-        if (subscriptionId) {
-          const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-          status = subscription.status;
-          if (!["active", "trialing"].includes(status)) continue;
-        }
-        await upsertCheckoutEntitlement({ userId: user.id, plan, status, sessionId: session.id, customerId: customer.id, subscriptionId });
+        if (
+          !session.metadata?.user_id ||
+          session.metadata.user_id !== user.id ||
+          !session.client_reference_id ||
+          session.client_reference_id !== user.id
+        ) continue;
+        const result = await fulfillCheckoutForUser(session.id, user.id);
+        if (!result.applied) continue;
         recovered += 1;
       }
     }
     return NextResponse.redirect(new URL(`/account?recovered=${recovered}`, request.url), 303);
-  } catch (error) {
-    console.error("[stripe/recover]", error);
+  } catch {
     return NextResponse.redirect(new URL("/account?error=Purchase%20recovery%20could%20not%20be%20completed.", request.url), 303);
   }
 }
